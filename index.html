@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHIHO GOTO | Official Profile</title>
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ヘッダー（サイトの顔） -->
+  <header class="header">
+    <div class="container">
+      <!-- 富士山のロゴ画像（ファイル名は logo.png） -->
+      <img src="images/logo.png" alt="富士山ロゴ" class="header-logo">
+
+      <h1>後藤　千穂<br>
+        CHIHO GOTO</h1>
+      <p class="subtitle">
+        静岡県　富士市<br>
+        Fuji, Shizuoka</p>
+
+      <div class="tagline">
+        <p>静岡県富士市コミュニティづくり</p>
+        <p>／ 地域スポーツ・体験の場づくり ／</p>
+        <p>つながり・発信サポート</p>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="section">
+      <h2>Activities</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>富士市コミュニティづくり</h3>
+          <p>地域が盛り上がる交流イベントの企画・サポート</p>
+        </div>
+        <div class="card">
+          <h3>地域スポーツ・体験の場づくり</h3>
+          <p>誰でも楽しめる新しいスポーツ（ピックルボール等）の普及</p>
+        </div>
+        <div class="card">
+          <h3>つながり・発信サポート</h3>
+          <p>人と地域を結ぶイベント現場の裏方・運営協力</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact">
+      <h2>Contact</h2>
+      <p>ご相談やお問い合わせは、下記のフォームよりお気軽にご連絡ください。<br>
+        <small>※営業・勧誘目的のご連絡はご遠慮いただいております。</small>
+      </p>
+      <a href="https://forms.gle/C6CtCdEyxgxdZNMp6" target="_blank" rel="noopener noreferrer" class="mail-link">
+        お問い合わせフォームを開く
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Chiho Goto</p>
+    </div>
+  </footer>
+  <!-- 上に戻るボタン -->
+  <button id="back-to-top" aria-label="ページの先頭へ戻る">↑</button>
+
+  <script>
+    const backToTopBtn = document.getElementById('back-to-top');
+
+    // スクロール位置を監視してボタンを出し入れする
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 150) { // 150px（ちょこっと）下にスクロールしたら表示
+        backToTopBtn.classList.add('show');
+      } else {
+        backToTopBtn.classList.remove('show');
+      }
+    });
+
+    // ボタンを押したら滑らかに一番上へ戻る
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  </script>
+</body>
+
+</html>

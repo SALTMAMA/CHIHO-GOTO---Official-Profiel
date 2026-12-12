@@ -1,0 +1,255 @@
+@charset "UTF-8";
+
+/* =========================================
+   カラー設定（落ち着いたベージュ・こげ茶・オレンジ・赤）
+========================================= */
+:root {
+  --bg-beige: #F5EFE6;
+  /* 全体の背景（一番淡く優しいベージュ） */
+  --bg-card: #E6DAC6;
+  /* 枠の中（背景より一段濃いサンドベージュ） */
+  --border-card: #D6C5AB;
+  /* 枠の縁取り線（落ち着いたベージュブラウン） */
+  --main-orange: #D9531E;
+  /* 濃いオレンジ（見出し・ボタン） */
+  --accent-red: #FF3B30;
+  /* 明るい赤（アクセント・ホバー色） */
+  --text-brown: #4A3525;
+  /* 基本の文字色（落ち着いた濃い茶色） */
+  --text-sub-brown: #7A6250;
+  /* 補足・フッターの文字色（少し淡い茶色） */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  color: var(--text-brown);
+  line-height: 1.7;
+  background-color: var(--bg-beige);
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================
+   ヘッダー（サイトの最上部）
+========================================= */
+.header {
+  padding: 80px 0 40px;
+  text-align: center;
+  background-color: var(--bg-beige);
+}
+
+.header-logo {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  margin-bottom: 24px;
+  border-radius: 50%;
+
+  padding: 4px;
+  background-color: #FFFDF9;
+  border: 3px solid var(--main-orange);
+  /* 明るい赤のリングを2pxあけて外側に重ねる */
+  outline: 2px solid var(--accent-red);
+  outline-offset: 3px;
+  box-shadow: 0 8px 20px rgba(74, 53, 37, 0.1);
+}
+
+.header h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--main-orange);
+  /* 濃いオレンジ */
+  margin-bottom: 8px;
+  letter-spacing: 0.08em;
+}
+
+.header .subtitle {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--text-sub-brown);
+  margin-bottom: 28px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.header .tagline {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--text-brown);
+  /* 濃い茶色 */
+  font-weight: 500;
+}
+
+.header .tagline p {
+  margin-bottom: 4px;
+}
+
+/* =========================================
+   セクション共通
+========================================= */
+.section {
+  padding: 60px 0;
+}
+
+.section h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  color: var(--main-orange);
+  margin-bottom: 40px;
+  position: relative;
+  letter-spacing: 0.05em;
+}
+
+.section h2::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--main-orange) 70%, var(--accent-red) 70%);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* =========================================
+   Activities（カード一覧）
+========================================= */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-top: 4px solid var(--main-orange);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(74, 53, 37, 0.06);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-top-color: var(--accent-red);
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  color: var(--text-brown);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card h3::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-red);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.card p {
+  color: var(--text-brown);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   Contact（お問い合わせ）
+========================================= */
+.contact {
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  padding: 40px;
+  margin-bottom: 60px;
+}
+
+.contact p {
+  color: var(--text-brown);
+  margin-bottom: 20px;
+}
+
+.mail-link {
+  display: inline-block;
+  padding: 15px 36px;
+  background-color: var(--main-orange);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.mail-link:hover {
+  background-color: var(--accent-red);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   Footer（フッター）
+========================================= */
+.footer {
+  text-align: center;
+  padding: 40px 0;
+  font-size: 0.85rem;
+  color: var(--text-sub-brown);
+}
+
+/* =========================================
+   上に戻るボタン
+========================================= */
+#back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--main-orange);
+  /* 濃いオレンジ */
+  color: #FFFDF9;
+  border: none;
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(74, 53, 37, 0.2);
+
+  /* 最初は隠しておき、ふわっと表示させる設定 */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+/* スクロールしたときに付く表示クラス */
+#back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* カーソルを合わせたときの変化 */
+#back-to-top:hover {
+  background-color: var(--accent-red);
+  /* 明るい赤 */
+  transform: translateY(-3px);
+}
