@@ -253,3 +253,57 @@ body {
   /* 明るい赤 */
   transform: translateY(-3px);
 }
+
+/* ご縁・つながり（Connections） - バランス調整版 */
+.section-sub {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-sub-brown);
+  margin-top: -10px;
+  margin-bottom: 16px;
+}
+
+.partner-card {
+  /* 背景は少し明るくしつつ、太い線や影をなくして落ち着いた特別感に */
+  background-color: #fcf9f2;
+  border: 1px solid var(--border-card);
+  border-top: 3px solid var(--border-card);
+  border-radius: 10px;
+  padding: 20px 20px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.partner-name {
+  font-size: 1.1rem;
+  color: var(--text-brown);
+  margin-bottom: 10px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+
+.partner-desc {
+  font-size: 0.9rem;
+  color: var(--text-brown);
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+
+.partner-btn {
+  display: inline-block;
+  /* 塗りつぶしをやめて、上品な枠線ボタンに */
+  background-color: transparent;
+  color: var(--main-orange);
+  border: 1.5px solid var(--main-orange);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.88rem;
+  padding: 9px 26px;
+  border-radius: 30px;
+  transition: all 0.25s ease;
+}
+
+.partner-btn:hover {
+  background-color: var(--main-orange);
+  color: #ffffff;
+}
