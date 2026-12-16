@@ -11,46 +11,70 @@
 
 <body>
 
-  <!-- ヘッダー（サイトの顔） -->
-  <header class="header">
-    <div class="container">
-      <!-- 富士山のロゴ画像（ファイル名は logo.png） -->
-      <img src="images/logo.png" alt="富士山ロゴ" class="header-logo">
-
-      <h1>後藤　千穂<br>
-        CHIHO GOTO</h1>
-      <p class="subtitle">
-        静岡県　富士市<br>
-        Fuji, Shizuoka</p>
-
-      <div class="tagline">
-        <p>静岡県富士市コミュニティづくり</p>
-        <p>／ 地域スポーツ・体験の場づくり ／</p>
-        <p>つながり・発信サポート</p>
+  <!-- =========================================
+       カチッとした固定ヘッダー
+       ========================================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <a href="#">
+          <span class="logo-title">CHIHO GOTO</span>
+          <span class="logo-sub">Official Profile</span>
+        </a>
       </div>
+      <nav class="header-nav">
+        <a href="#activities">活動内容</a>
+        <a href="#connections">ご縁</a>
+        <a href="#sns">SNS・配信</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
     </div>
   </header>
+
+  <!-- =========================================
+       ヒーロー・トップエリア
+       ========================================= -->
+  <div class="header-hero">
+    <div class="container">
+      <img src="images/logo.png" alt="CHIHO GOTO" class="profile-img">
+      <h1>後藤 千穂</h1>
+      <p class="subtitle">Chiho Goto / Official Profile</p>
+      <div class="tagline">
+        <p>富士市を拠点に、人と人、人と地域をつなぐ場づくりをしています。</p>
+        <p>誰もが気軽に集まり、笑顔になれる瞬間を届けていきます。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- メインコンテンツ -->
   <main class="container">
-    <section class="section">
+
+    <!-- =========================================
+         1. 活動内容（3つの柱）
+         ========================================= -->
+    <section class="section" id="activities">
       <h2>Activities</h2>
+      <p class="section-sub">活動内容</p>
       <div class="card-grid">
         <div class="card">
           <h3>富士市コミュニティづくり</h3>
-          <p>地域が盛り上がる交流イベントの企画・サポート</p>
+          <p>地域の交流イベント企画・運営を通じて、温かなつながりの場を生み出しています。</p>
         </div>
         <div class="card">
           <h3>地域スポーツ・体験の場づくり</h3>
-          <p>誰でも楽しめる新しいスポーツ（ピックルボール等）の普及</p>
+          <p>ピックルボール等の普及・体験会を開催し、みんなで楽しめる運動の機会を届けています。</p>
         </div>
         <div class="card">
           <h3>つながり・発信サポート</h3>
-          <p>人と地域を結ぶイベント現場の裏方・運営協力</p>
+          <p>イベント現場の裏方運営や、活動の魅力を届ける広報・発信サポートを行っています。</p>
         </div>
       </div>
     </section>
 
-    <!-- ご縁・つながりセクション -->
-    <section class="section">
+    <!-- =========================================
+         2. ご縁・つながり（Connections）★ここに確実に配置
+         ========================================= -->
+    <section class="section" id="connections">
       <h2>Connections</h2>
       <p class="section-sub">ご縁・つながり</p>
 
@@ -66,22 +90,78 @@
       </div>
     </section>
 
-    <section class="section contact">
+    <!-- =========================================
+         3. SNS & ポコチャ（Community）
+         ========================================= -->
+    <section class="section" id="sns">
+      <h2>SNS & Live</h2>
+      <p class="section-sub">SNS・ポコチャ配信</p>
+
+      <div class="sns-container">
+        <!-- ポコチャ特別枠 -->
+        <div class="pococha-card">
+          <div class="pococha-badge">LIVE STREAMING</div>
+          <h3 class="pococha-title">Pococha（ポコチャ）配信中！</h3>
+          <p class="pococha-desc">
+            日々の活動やたわいもないおしゃべり、地域の話題など、リアルタイムで配信しています。<br>
+            ぜひ気軽に遊びにきて、コメントでお話ししましょう！
+          </p>
+          <a href="https://www.pococha.com/ja-jp" target="_blank" rel="noopener noreferrer" class="pococha-btn">
+            配信を見に行く ↗
+          </a>
+        </div>
+
+        <!-- Instagram & Facebook（2列並び） -->
+        <div class="sns-grid-two">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="sns-item-box insta">
+            <span class="sns-icon">📷</span>
+            <span class="sns-name">Instagram</span>
+            <span class="sns-id">日常・イベント活動の発信</span>
+          </a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="sns-item-box fb">
+            <span class="sns-icon">👥</span>
+            <span class="sns-name">Facebook</span>
+            <span class="sns-id">後藤 千穂 / 地域活動・イベント</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- =========================================
+         4. お問い合わせ（Contact）
+         ========================================= -->
+    <section class="section contact" id="contact">
       <h2>Contact</h2>
-      <p>ご相談やお問い合わせは、下記のフォームよりお気軽にご連絡ください。<br>
-        <small>※営業・勧誘目的のご連絡はご遠慮いただいております。</small>
+      <p class="section-sub">お問い合わせ</p>
+      <p class="contact-desc">
+        ご相談やお問い合わせは、下記のフォームよりお気軽にご連絡ください。<br>
+        <small class="contact-note">※営業・勧誘目的のご連絡はご遠慮いただいております。</small>
       </p>
-      <a href="https://forms.gle/C6CtCdEyxgxdZNMp6" target="_blank" rel="noopener noreferrer" class="mail-link">
-        お問い合わせ<br>フォームを開く
+      <a href="https://forms.gle/C6CtCdEyxgxdZNMP6" target="_blank" rel="noopener noreferrer" class="mail-link">
+        お問い合わせフォームを開く ↗
       </a>
     </section>
+
   </main>
 
+  <!-- フッター -->
   <footer class="footer">
     <div class="container">
       <p>&copy; 2026 Chiho Goto</p>
     </div>
   </footer>
+
+  <!-- =========================================
+       ふわふわ浮く「制作中」バッジ（画面右側）
+       ========================================= -->
+  <div class="construction-float-badge">
+    <div class="badge-emoji">🚧</div>
+    <div class="badge-text-box">
+      <span class="badge-sub">UNDER CONSTRUCTION</span>
+      <span class="badge-main">ただいま制作中・随時更新中</span>
+    </div>
+  </div>
+
+
   <!-- 上に戻るボタン -->
   <button id="back-to-top" aria-label="ページの先頭へ戻る">↑</button>
 
@@ -90,7 +170,7 @@
 
     // スクロール位置を監視してボタンを出し入れする
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 150) { // 150px（ちょこっと）下にスクロールしたら表示
+      if (window.scrollY > 150) {
         backToTopBtn.classList.add('show');
       } else {
         backToTopBtn.classList.remove('show');

@@ -2,12 +2,12 @@
 
 /* =========================================
    カラー設定（落ち着いたベージュ・こげ茶・オレンジ・赤）
-========================================= */
+   ========================================= */
 :root {
   --bg-beige: #F5EFE6;
-  /* 全体の背景（一番淡く優しいベージュ） */
+  /* 全体の背景（淡く優しいベージュ） */
   --bg-card: #E6DAC6;
-  /* 枠の中（背景より一段濃いサンドベージュ） */
+  /* 枠の中（サンドベージュ） */
   --border-card: #D6C5AB;
   /* 枠の縁取り線（落ち着いたベージュブラウン） */
   --main-orange: #D9531E;
@@ -26,11 +26,109 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================================
+   ふわふわ浮く制作中バッジ（画面右側）
+   ========================================= */
+.construction-float-badge {
+  position: fixed;
+  top: 90px;
+  /* ヘッダーのすぐ下の右側 */
+  right: 16px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFBEB;
+  /* 淡い温かみのある黄色 */
+  border: 1.5px solid #F59E0B;
+  /* オレンジ・イエローの縁 */
+  border-radius: 30px;
+  padding: 6px 14px;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);
+  pointer-events: none;
+  /* クリックやスクロールの邪魔をしない */
+
+  /* ふわふわアニメーション */
+  animation: floatBadge 3.5s ease-in-out infinite;
+}
+
+.badge-emoji {
+  font-size: 1.1rem;
+}
+
+.badge-text-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-sub {
+  font-size: 0.52rem;
+  font-weight: bold;
+  color: #D97706;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  margin-bottom: 1px;
+}
+
+.badge-main {
+  font-size: 0.72rem;
+  font-weight: bold;
+  color: #78350F;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* ふわふわ上下に揺れる動き */
+@keyframes floatBadge {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+    /* 8pxほど上にふわっと浮く */
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* スマホ（画面が狭いとき）の調整 */
+@media (max-width: 600px) {
+  .construction-float-badge {
+    top: auto;
+    bottom: 82px;
+    /* スマホでは右下（「上に戻る」ボタンの上）に移動 */
+    right: 12px;
+    padding: 5px 10px;
+    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.15);
+  }
+
+  .badge-sub {
+    font-size: 0.48rem;
+  }
+
+  .badge-main {
+    font-size: 0.65rem;
+  }
+
+  .badge-emoji {
+    font-size: 0.95rem;
+  }
+}
+
 body {
   font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
   color: var(--text-brown);
   line-height: 1.7;
   background-color: var(--bg-beige);
+  padding-top: 64px;
+  /* 固定ヘッダー分の余白 */
 }
 
 .container {
@@ -40,102 +138,168 @@ body {
 }
 
 /* =========================================
-   ヘッダー（サイトの最上部）
-========================================= */
-.header {
-  padding: 80px 0 40px;
+   カチッとした固定ヘッダー
+   ========================================= */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  background-color: #ffffff;
+  border-bottom: 1.5px solid #d9c8b3;
+  box-shadow: 0 2px 10px rgba(92, 64, 51, 0.05);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-logo a {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-title {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--text-brown);
+  letter-spacing: 0.08em;
+}
+
+.logo-sub {
+  font-size: 0.65rem;
+  color: var(--text-sub-brown);
+  letter-spacing: 0.05em;
+  margin-top: -2px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 18px;
+}
+
+.header-nav a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--text-brown);
+  transition: color 0.2s ease;
+  padding: 4px 0;
+}
+
+.header-nav a:hover {
+  color: var(--main-orange);
+}
+
+@media (max-width: 600px) {
+  .header-nav {
+    gap: 10px;
+  }
+
+  .header-nav a {
+    font-size: 0.72rem;
+  }
+}
+
+/* =========================================
+   ヒーロー・トップエリア
+   ========================================= */
+.header-hero {
+  padding: 50px 0 35px;
   text-align: center;
   background-color: var(--bg-beige);
 }
 
-.header-logo {
-  width: 140px;
-  height: 140px;
+.profile-img {
+  width: 130px;
+  height: 130px;
   object-fit: cover;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   border-radius: 50%;
-
   padding: 4px;
   background-color: #FFFDF9;
   border: 3px solid var(--main-orange);
-  /* 明るい赤のリングを2pxあけて外側に重ねる */
   outline: 2px solid var(--accent-red);
   outline-offset: 3px;
   box-shadow: 0 8px 20px rgba(74, 53, 37, 0.1);
 }
 
-.header h1 {
-  font-size: 2.4rem;
+.header-hero h1 {
+  font-size: 2.1rem;
   font-weight: 800;
   color: var(--main-orange);
-  /* 濃いオレンジ */
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   letter-spacing: 0.08em;
 }
 
-.header .subtitle {
-  font-size: 1rem;
+.header-hero .subtitle {
+  font-size: 0.9rem;
   font-weight: bold;
   color: var(--text-sub-brown);
-  margin-bottom: 28px;
+  margin-bottom: 22px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.header .tagline {
-  font-size: 1.05rem;
-  line-height: 1.8;
+.header-hero .tagline {
+  font-size: 1rem;
+  line-height: 1.75;
   max-width: 600px;
   margin: 0 auto;
   color: var(--text-brown);
-  /* 濃い茶色 */
   font-weight: 500;
-}
-
-.header .tagline p {
-  margin-bottom: 4px;
 }
 
 /* =========================================
    セクション共通
-========================================= */
+   ========================================= */
 .section {
-  padding: 60px 0;
+  padding: 50px 0;
+  scroll-margin-top: 64px;
+  /* 固定ヘッダーに被らないようにする */
 }
 
 .section h2 {
   text-align: center;
-  font-size: 1.8rem;
+  font-size: 1.7rem;
   color: var(--main-orange);
-  margin-bottom: 40px;
-  position: relative;
+  margin-bottom: 6px;
   letter-spacing: 0.05em;
 }
 
-.section h2::after {
-  content: '';
-  display: block;
-  width: 40px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--main-orange) 70%, var(--accent-red) 70%);
-  margin: 10px auto 0;
-  border-radius: 2px;
+.section-sub {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-sub-brown);
+  margin-bottom: 30px;
+  font-weight: bold;
 }
 
 /* =========================================
-   Activities（カード一覧）
-========================================= */
+   Activities（3つの柱）
+   ========================================= */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 30px;
+  gap: 24px;
 }
 
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   border-top: 4px solid var(--main-orange);
-  padding: 30px;
+  padding: 26px;
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(74, 53, 37, 0.06);
   transition: transform 0.3s ease, border-color 0.3s ease;
@@ -147,12 +311,13 @@ body {
 }
 
 .card h3 {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   color: var(--text-brown);
-  margin-bottom: 15px;
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
   gap: 8px;
+  font-weight: bold;
 }
 
 .card h3::before {
@@ -167,34 +332,219 @@ body {
 
 .card p {
   color: var(--text-brown);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   ご縁・つながり（Connections）
+   ========================================= */
+.partner-card {
+  background-color: #efe7d6;
+  border: 4px double #b89f82;
+  border-radius: 10px;
+  padding: 26px 20px;
+  text-align: center;
+}
+
+.partner-name {
+  font-size: 1.2rem;
+  color: var(--text-brown);
+  margin-bottom: 12px;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+.partner-desc {
+  font-size: 0.92rem;
+  color: var(--text-brown);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.partner-btn {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.6);
+  color: var(--text-brown);
+  border: 1.5px solid var(--text-brown);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.88rem;
+  padding: 10px 28px;
+  border-radius: 30px;
+  transition: all 0.25s ease;
+}
+
+.partner-btn:hover {
+  background-color: var(--text-brown);
+  color: #ffffff;
+}
+
+/* =========================================
+   SNS & Pococha（2大SNS＋ポコチャ版）
+   ========================================= */
+.sns-container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ポコチャ特別枠 */
+.pococha-card {
+  background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+  border: 1.5px solid #fbd38d;
+  border-radius: 12px;
+  padding: 26px 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(217, 119, 66, 0.06);
+}
+
+.pococha-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: #d97706;
+  background-color: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.pococha-title {
+  font-size: 1.15rem;
+  color: var(--text-brown);
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.pococha-desc {
+  font-size: 0.88rem;
+  color: var(--text-brown);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.pococha-btn {
+  display: inline-block;
+  background-color: #f59e0b;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.88rem;
+  padding: 10px 32px;
+  border-radius: 30px;
+  box-shadow: 0 3px 8px rgba(245, 158, 11, 0.25);
+  transition: all 0.25s ease;
+}
+
+.pococha-btn:hover {
+  background-color: #d97706;
+  transform: translateY(-1px);
+}
+
+/* 2大SNSグリッド（2カラム並び） */
+.sns-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.sns-item-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  padding: 20px 16px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.sns-item-box:hover {
+  background-color: #ffffff;
+  border-color: var(--main-orange);
+  transform: translateY(-2px);
+}
+
+.sns-icon {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+
+.sns-name {
+  font-size: 0.88rem;
+  font-weight: bold;
+  color: var(--text-brown);
+}
+
+.sns-id {
+  font-size: 0.72rem;
+  color: var(--text-sub-brown);
+  margin-top: 3px;
+}
+
+@media (max-width: 550px) {
+  .sns-grid-two {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .sns-item-box {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 14px 18px;
+    gap: 14px;
+  }
+
+  .sns-icon {
+    margin-bottom: 0;
+  }
+
+  .sns-id {
+    margin-top: 0;
+    margin-left: auto;
+  }
 }
 
 /* =========================================
    Contact（お問い合わせ）
-========================================= */
+   ========================================= */
 .contact {
   text-align: center;
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   border-radius: 12px;
-  padding: 40px;
-  margin-bottom: 60px;
+  padding: 35px 20px;
+  margin-bottom: 40px;
 }
 
-.contact p {
+.contact-desc {
   color: var(--text-brown);
+  font-size: 0.95rem;
+  line-height: 1.7;
   margin-bottom: 20px;
+}
+
+.contact-note {
+  font-size: 0.78rem;
+  color: var(--text-sub-brown);
+  display: block;
+  margin-top: 4px;
 }
 
 .mail-link {
   display: inline-block;
-  padding: 15px 36px;
+  padding: 13px 36px;
   background-color: var(--main-orange);
   color: #fff;
   text-decoration: none;
   border-radius: 999px;
   font-weight: bold;
+  font-size: 0.95rem;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
@@ -205,17 +555,18 @@ body {
 
 /* =========================================
    Footer（フッター）
-========================================= */
+   ========================================= */
 .footer {
   text-align: center;
-  padding: 40px 0;
-  font-size: 0.85rem;
+  padding: 30px 0;
+  font-size: 0.8rem;
   color: var(--text-sub-brown);
+  border-top: 1px solid var(--border-card);
 }
 
 /* =========================================
    上に戻るボタン
-========================================= */
+   ========================================= */
 #back-to-top {
   position: fixed;
   bottom: 24px;
@@ -224,15 +575,12 @@ body {
   height: 48px;
   border-radius: 50%;
   background-color: var(--main-orange);
-  /* 濃いオレンジ */
   color: #FFFDF9;
   border: none;
   font-size: 1.3rem;
   font-weight: bold;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(74, 53, 37, 0.2);
-
-  /* 最初は隠しておき、ふわっと表示させる設定 */
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
@@ -240,70 +588,13 @@ body {
   z-index: 100;
 }
 
-/* スクロールしたときに付く表示クラス */
 #back-to-top.show {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
-/* カーソルを合わせたときの変化 */
 #back-to-top:hover {
   background-color: var(--accent-red);
-  /* 明るい赤 */
   transform: translateY(-3px);
-}
-
-/* ご縁・つながり（Connections） - バランス調整版 */
-.section-sub {
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--text-sub-brown);
-  margin-top: -10px;
-  margin-bottom: 16px;
-}
-
-.partner-card {
-  /* 背景は少し明るくしつつ、太い線や影をなくして落ち着いた特別感に */
-  background-color: #fcf9f2;
-  border: 1px solid var(--border-card);
-  border-top: 3px solid var(--border-card);
-  border-radius: 10px;
-  padding: 20px 20px;
-  text-align: center;
-  margin-top: 8px;
-}
-
-.partner-name {
-  font-size: 1.1rem;
-  color: var(--text-brown);
-  margin-bottom: 10px;
-  font-weight: bold;
-  letter-spacing: 0.04em;
-}
-
-.partner-desc {
-  font-size: 0.9rem;
-  color: var(--text-brown);
-  line-height: 1.75;
-  margin-bottom: 18px;
-}
-
-.partner-btn {
-  display: inline-block;
-  /* 塗りつぶしをやめて、上品な枠線ボタンに */
-  background-color: transparent;
-  color: var(--main-orange);
-  border: 1.5px solid var(--main-orange);
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 0.88rem;
-  padding: 9px 26px;
-  border-radius: 30px;
-  transition: all 0.25s ease;
-}
-
-.partner-btn:hover {
-  background-color: var(--main-orange);
-  color: #ffffff;
 }
